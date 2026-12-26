@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>투명한 필름 두 장으로 빛을 막을 수 있을까? | 어게인 실험과학 수학학원</title>
+<meta name="description" content="손으로 돌려 보며 알아보는 편광 — 필름 돌리기, 한 장으로 보기, 테이프 색, OX 퀴즈">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%2314305a'/><circle cx='16' cy='16' r='9' fill='%23ffd34d'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#14305a; --navy-d:#0b1d3a; --line:#dde4ee; --pale:#f5f7fb;
+  --mint:#5cc5b3; --mint-d:#14776a; --mint-s:#e8f8f5;
+  --pink:#f6b7c8; --pink-d:#d9819b; --pink-s:#fff0f4;
+  --red:#e0405c; --ink:#1b2a41; --sub:#5d6c82;
+  --ca:#5b8fd6; --pr:#ec6f95; --wa:#1fae98;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;color:var(--ink);font-family:"Noto Sans KR",system-ui,sans-serif;font-weight:500;background:#fff}
+body{min-height:100vh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;touch-action:manipulation}
+header,nav,.bbtn,.msg,.card,.quiz,footer,.prog,.comp,.res,.label,.pick,.lampbar,svg text{font-family:"Jua",sans-serif}
+
+.bbtn{font-size:22px;min-height:64px;min-width:140px;padding:10px 26px;color:#fff;background:var(--navy);border-radius:999px;
+  box-shadow:inset 0 -6px 0 rgba(0,0,0,.18),0 5px 0 var(--navy-d);word-break:keep-all}
+.bbtn:active{transform:translateY(3px)}
+.bbtn.sun{background:var(--pink);color:var(--navy-d);box-shadow:inset 0 -6px 0 rgba(0,0,0,.08),0 5px 0 var(--pink-d)}
+.bbtn.white{background:#fff;color:var(--navy);box-shadow:inset 0 -6px 0 rgba(0,0,0,.05),0 5px 0 var(--line);border:3px solid var(--line)}
+
+header{position:sticky;top:0;z-index:30;background:#fff;box-shadow:0 3px 0 var(--line);padding:10px 16px}
+.head-in{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.titles{flex:1;min-width:0}
+h1{margin:0;font-weight:400;font-size:clamp(19px,3.4vw,30px);color:var(--navy);line-height:1.2;word-break:keep-all}
+.sub{font-size:clamp(16px,2.4vw,22px);color:var(--mint-d);line-height:1.25;word-break:keep-all}
+.share{min-width:0;font-size:18px;min-height:54px;padding:8px 22px;flex:none}
+
+nav{max-width:1100px;width:100%;margin:14px auto 0;padding:0 16px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tab{position:relative;min-height:66px;border-radius:20px;background:var(--pale);font-size:clamp(16px,2.2vw,21px);line-height:1.2;padding:6px;
+  border:3px solid transparent;word-break:keep-all;text-align:center;color:var(--navy)}
+.tab.on{background:var(--mint-s);border-color:var(--mint);color:var(--mint-d)}
+.tab .star{position:absolute;top:-12px;right:-2px;font-size:24px;color:var(--pink-d);display:none}
+.tab.done .star{display:block;animation:pop .5s}
+
+main{flex:1;max-width:1100px;width:100%;margin:0 auto;padding:16px}
+.panel{display:none}
+.panel.on{display:block;animation:fadein .3s}
+.msg{background:var(--pale);border-left:8px solid var(--mint);border-radius:20px;padding:12px 18px;font-size:clamp(18px,2.4vw,23px);line-height:1.45;word-break:keep-all;margin-bottom:12px;min-height:58px;color:var(--navy-d)}
+.row{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.card{display:none;margin:16px auto 0;max-width:880px;border-radius:24px;background:var(--mint-s);border:4px solid var(--mint);padding:16px 20px;
+  font-size:clamp(20px,2.7vw,26px);text-align:center;line-height:1.5;color:#0f6357;word-break:keep-all}
+.card.on{display:block;animation:pop .5s}
+
+/* OX 퀴즈 */
+.quiz{max-width:820px;margin:0 auto;text-align:center}
+.score{font-size:22px;color:var(--sub)}
+.score b{font-weight:400;color:var(--pink-d);font-size:1.3em}
+.q{background:var(--pale);border-radius:28px;padding:22px 18px;margin:12px 0;font-size:clamp(24px,3.6vw,34px);line-height:1.4;word-break:keep-all;min-height:150px;display:grid;place-items:center;color:var(--navy-d)}
+.ox{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:520px;margin:0 auto}
+.ox button{min-height:110px;border-radius:26px;background:#fff;border:4px solid var(--line);box-shadow:0 5px 0 var(--line);font-size:64px;line-height:1;font-family:"Jua",sans-serif}
+.ox button[data-a="O"]{color:#2f6fd6}.ox button[data-a="X"]{color:var(--red)}
+.ox button.right{background:var(--mint-s);border-color:var(--mint)}
+.ox button.wrong{background:#ffe6e9;border-color:var(--red)}
+.ox button:disabled{cursor:default}
+.fb{min-height:70px;margin-top:16px;font-size:clamp(20px,2.8vw,26px);line-height:1.4;word-break:keep-all}
+.fb.good{color:#0f6357}.fb.bad{color:#c8283a}
+
+footer{background:var(--navy);padding:16px;text-align:center;font-size:17px;color:#fff;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);background:var(--ink);color:#fff;font-family:"Jua",sans-serif;font-size:20px;padding:12px 26px;border-radius:999px;opacity:0;pointer-events:none;transition:opacity .3s;z-index:99;white-space:nowrap}
+.toast.on{opacity:1}
+.conf{position:fixed;top:-20px;width:14px;height:14px;z-index:98;pointer-events:none;animation:fall linear forwards}
+.spark{position:fixed;z-index:98;pointer-events:none;font-size:26px;color:#f08aa8;animation:spark .8s ease-out forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@keyframes spark{from{transform:translate(0,0) scale(.4);opacity:1}to{transform:translate(var(--dx),var(--dy)) scale(1.2);opacity:0}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+
+:root{--mint:#6f8fe0;--mint-d:#2f4fa8;--mint-s:#eaf0fd;--pink:#ffd97a;--pink-d:#e0a92e;--pink-s:#fff6dc}
+.card{color:#23408f}
+.fb.good{color:#23408f}
+.box{background:var(--pale);border-radius:24px;padding:10px;text-align:center}
+.box svg{width:100%;display:block;max-height:400px}
+.prog{font-family:"Jua",sans-serif;font-size:clamp(18px,2.2vw,22px);color:var(--sub);text-align:center;margin-top:6px}
+.prog b{font-weight:400;color:var(--mint-d);font-size:1.3em}
+.note{text-align:center;font-size:17px;line-height:1.5;color:var(--sub);margin:12px auto 0;max-width:880px;word-break:keep-all}
+.bbtn:disabled{background:#8c99ad;box-shadow:none;cursor:default;transform:none}
+footer span{white-space:nowrap}
+.pick{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:0 auto 12px}
+.pick button{min-height:62px;border-radius:20px;background:#fff;border:4px solid var(--line);font-family:"Jua",sans-serif;font-size:clamp(19px,2.6vw,25px);color:var(--navy)}
+.pick button.on{background:var(--mint-s);border-color:var(--mint);color:var(--mint-d)}
+.rec{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:600px;margin:12px auto 0;font-family:"Jua",sans-serif;text-align:center}
+.rec div{background:#fff;border:3px dashed var(--line);border-radius:18px;padding:8px;font-size:clamp(17px,2.2vw,21px);color:var(--sub);line-height:1.4}
+.rec div.got{border:3px solid var(--mint);color:var(--navy)}
+.rec b{font-weight:400;color:var(--mint-d);font-size:1.3em}
+.ang{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;max-width:680px;margin:12px auto 0}
+.ang button{min-height:60px;border-radius:18px;background:#fff;border:4px solid var(--line);font-family:"Jua",sans-serif;font-size:clamp(18px,2.6vw,25px);color:var(--navy)}
+.ang button.got{border-color:var(--mint);background:var(--mint-s);color:var(--mint-d)}
+.drag{touch-action:none;cursor:grab}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#tape rect{transition:fill .35s}
+@media (max-width:760px){.bbtn{font-size:19px;min-width:0;padding:10px 18px}.share{font-size:16px;padding:8px 14px}nav{grid-template-columns:repeat(2,1fr)}.tab{min-height:54px;border-radius:16px}.ox button{min-height:96px}.box svg{max-height:300px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="head-in">
+  <div class="titles"><h1>어게인 실험과학 수학학원</h1><div class="sub">투명한 필름 두 장으로 빛을 막을 수 있을까?</div></div>
+  <button class="bbtn sun share" id="share">공유하기</button>
+</div></header>
+<nav>
+  <button class="tab on" data-t="0">필름 돌리기<span class="star">★</span></button>
+  <button class="tab" data-t="1">한 장으로 보기<span class="star">★</span></button>
+  <button class="tab" data-t="2">테이프 색<span class="star">★</span></button>
+  <button class="tab" data-t="3">OX 퀴즈<span class="star">★</span></button>
+</nav>
+<main>
+<!-- 1 필름 돌리기 -->
+<section class="panel on">
+  <div class="msg" id="m0" aria-live="polite"></div>
+  <div class="box"><svg viewBox="0 0 600 400" id="s0" class="drag" role="img" aria-label="편광필름을 붙인 판 A 위에 판 B를 겹치고 돌리는 그림"><defs><radialGradient id="lamp"><stop offset="0" stop-color="#fffef2"/><stop offset=".55" stop-color="#fff3b8"/><stop offset="1" stop-color="#ffe07a"/></radialGradient></defs>
+    <rect width="600" height="400" rx="18" fill="#dfe6f0"/><rect x="216" y="116" width="168" height="168" fill="url(#lamp)"/>
+    <rect x="216" y="116" width="168" height="168" id="dark0" fill="#0a0d14" opacity="0"/>
+    <path fill="#39414e" fill-rule="evenodd" d="M158 58h284v284H158zM218 118v164h164V118z"/><path d="M300 61l10 16h-20z" fill="#fff"/>
+    <g id="B0"></g>
+    <text x="66" y="196" font-size="24" fill="#14305a" text-anchor="middle">왼쪽으로</text><text x="66" y="226" font-size="24" fill="#14305a" text-anchor="middle">돌려요</text>
+    <path d="M134 120A190 190 0 0 0 134 280" fill="none" stroke="#e0a92e" stroke-width="7" stroke-linecap="round"/><path d="M122 268l15 18 6-22z" fill="#e0a92e"/>
+  </svg></div>
+  <div class="prog">맨 위에 온 각도 <b id="a0">0</b>° · 밝기 <b id="b0">밝음</b></div>
+  <div class="ang" id="ang"></div>
+  <div class="card" id="c0">편광필름 두 장을 90도로 엇갈리면 빛이 막혀 깜깜해져요!</div>
+  <p class="note">그림 속 밝기는 0°일 때와 견준 것이에요. 진짜 해는 편광필름으로도 절대 보지 않아요.</p>
+</section>
+<!-- 2 한 장으로 보기 -->
+<section class="panel">
+  <div class="msg" id="m1" aria-live="polite"></div>
+  <div class="pick" id="src"><button data-s="0">천장 불빛</button><button data-s="1">TV 흰 화면</button></div>
+  <div class="box"><svg viewBox="0 0 600 400" id="s1" class="drag" role="img" aria-label="천장 불빛이나 TV 앞에서 편광필름 한 장을 돌리는 그림">
+    <rect width="600" height="400" rx="18" fill="#dfe6f0"/><g id="scene"></g>
+    <rect x="216" y="116" width="168" height="168" id="dark1" fill="#0a0d14" opacity=".12"/><g id="B1"></g>
+  </svg></div>
+  <div class="prog">돌린 각도 <b id="a1">0</b>° · 창 안 <b id="b1">밝음</b></div>
+  <div class="rec"><div id="r0">천장 불빛<br><b>?</b></div><div id="r1">TV 흰 화면<br><b>?</b></div></div>
+  <div class="card" id="c1">TV 빛은 이미 편광이라, 필름 한 장으로도 막을 수 있어요!</div>
+  <p class="note">TV마다 까매지는 각도가 달라요. 화면 종류에 따라 까매지지 않는 TV도 있어요.</p>
+</section>
+<!-- 3 테이프 색 -->
+<section class="panel">
+  <div class="msg" id="m2" aria-live="polite"></div>
+  <div class="box"><svg viewBox="0 0 600 330" role="img" aria-label="편광필름 두 장 사이에서 테이프를 겹친 자리의 색">
+    <rect width="600" height="330" rx="18" fill="#dfe6f0"/><g id="tape"></g>
+  </svg></div>
+  <div class="prog">붙인 테이프 <b id="cnt">0</b>줄 · <span id="mode">바탕이 까만 때</span></div>
+  <div class="row"><button class="bbtn" id="add">테이프 한 줄 붙이기</button><button class="bbtn sun" id="turn">판 B 90도 돌리기</button><button class="bbtn white" id="clear">다시 붙이기</button></div>
+  <div class="card" id="c2">테이프를 지난 빛 가운데 판 B를 지나온 색만 눈에 보여요!</div>
+  <p class="note">몇 겹에 무슨 색이 보이는지는 테이프마다 달라요. 내 작품의 색과 견주어 보세요.</p>
+</section>
+<!-- 4 OX 퀴즈 -->
+<section class="panel">
+  <div class="quiz">
+    <div class="score"><span id="qn">1</span> / 5 번째 문제 · 점수 <b id="sc">0</b>점</div>
+    <div class="q" id="q"></div>
+    <div class="ox" id="ox"><button data-a="O">O</button><button data-a="X">X</button></div>
+    <div class="fb" id="qfb"></div>
+    <div class="row"><button class="bbtn" id="next" style="display:none">다음 문제</button></div>
+  </div>
+  <div class="card" id="c3">미션 해결! 편광필름 두 장을 90도로 엇갈리면 빛이 막혀요.</div>
+</section>
+</main>
+
+<footer><span>어게인 실험과학 수학학원</span> · <span>교육문의 010.2976.5774</span></footer>
+<div class="toast" id="toast">주소가 복사됐어요</div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const NS='http://www.w3.org/2000/svg';
+const el=(n,a,p)=>{ const e=document.createElementNS(NS,n); for(const k in a) e.setAttribute(k,a[k]); if(p) p.appendChild(e); return e; };
+const shuffle=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
+
+/* ---------- 소리 ---------- */
+let ac;
+function audio(){ if(!ac){const A=window.AudioContext||window.webkitAudioContext; if(A) ac=new A();} if(ac&&ac.state==='suspended') ac.resume(); return ac; }
+function tone(freq,dur,vol,type='sine',when=0,freqEnd){
+  const a=audio(); if(!a) return;
+  const o=a.createOscillator(), g=a.createGain(), t=a.currentTime+when;
+  o.type=type; o.frequency.setValueAtTime(freq,t); if(freqEnd) o.frequency.exponentialRampToValueAtTime(freqEnd,t+dur);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol,t+.03); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+dur+0.05);
+}
+const cheer=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,.2,'triangle',i*.11));
+const boo=()=>tone(220,.35,.15,'sawtooth',0,140);
+const ding=()=>tone(660,.12,.12,'triangle');
+
+/* ---------- 보상 ---------- */
+function confetti(){
+  const cols=['#14305a','#6f8fe0','#ffd97a','#eaf0fd','#8fb7ea'];
+  for(let i=0;i<60;i++){ const d=document.createElement('div'); d.className='conf';
+    d.style.left=Math.random()*100+'vw'; d.style.background=cols[i%5]; d.style.borderRadius=i%2?'50%':'3px';
+    d.style.animationDuration=1.4+Math.random()*1.6+'s'; d.style.animationDelay=Math.random()*.4+'s';
+    document.body.appendChild(d); setTimeout(()=>d.remove(),3600); }
+}
+function sparkle(node){
+  const r=node.getBoundingClientRect(), cx=r.left+r.width/2, cy=r.top+r.height/2;
+  for(let i=0;i<8;i++){ const s=document.createElement('div'); s.className='spark'; s.textContent='✦';
+    const a=i/8*6.28; s.style.left=cx-10+'px'; s.style.top=cy-14+'px';
+    s.style.setProperty('--dx',Math.cos(a)*60+'px'); s.style.setProperty('--dy',Math.sin(a)*60+'px');
+    document.body.appendChild(s); setTimeout(()=>s.remove(),900); }
+}
+const tabs=$$('.tab'), panels=$$('.panel');
+function done(i,node){ $('#c'+i).classList.add('on'); $('#c'+i).scrollIntoView({block:'nearest',behavior:'smooth'}); if(node) sparkle(node); if(tabs[i].classList.contains('done')) return; tabs[i].classList.add('done'); confetti(); cheer(); }
+
+/* ---------- 탭 (주소 끝 #turn #one #tape #ox) ---------- */
+const HASH=['turn','one','tape','ox'];
+function showTab(){ const cur=Math.max(0,HASH.indexOf(location.hash.slice(1))); tabs.forEach((t,i)=>t.classList.toggle('on',i===cur)); panels.forEach((p,i)=>p.classList.toggle('on',i===cur)); }
+tabs.forEach(b=>b.onclick=()=>{ audio(); history.replaceState(null,'','#'+HASH[+b.dataset.t]); showTab(); });
+addEventListener('hashchange',showTab);
+
+/* ---------- 공유 ---------- */
+$('#share').onclick=async()=>{
+  const url=location.href;
+  if(navigator.share){ try{ await navigator.share({title:'투명한 필름 두 장으로 빛을 막을 수 있을까?',text:'어게인 실험과학 수학학원 · 한 방향으로만 흔들리는 빛, 편광',url}); return; }catch(e){ if(e.name==='AbortError') return; } }
+  try{ await navigator.clipboard.writeText(url); }
+  catch(e){ const t=document.createElement('textarea'); t.value=url; document.body.appendChild(t); t.select(); document.execCommand('copy'); t.remove(); }
+  const t=$('#toast'); t.classList.add('on'); setTimeout(()=>t.classList.remove('on'),1800);
+};
+
+/* ---------- 판 B 그리기 · 돌리기 ---------- */
+const rad=d=>d*Math.PI/180;
+function drawB(g){
+  el('rect',{x:-82,y:-82,width:164,height:164,fill:'#8fa3c0','fill-opacity':.16},g);
+  el('path',{d:'M-120-120H120V120H-120zM-82-82V82H82V-82z','fill-rule':'evenodd',fill:'#fff','fill-opacity':.96,stroke:'#14305a','stroke-width':3},g);
+  el('path',{d:'M-9-82a9 9 0 0 0 18 0',fill:'#fff',stroke:'#14305a','stroke-width':2},g);
+  [[0,0,-94],[45,96,-90],[90,101,0],[135,96,90],[180,0,101]].forEach(([a,x,y])=>{ const t=el('text',{x:0,y:7,'font-size':a%90?21:24,'text-anchor':'middle',fill:'#14305a',transform:`translate(${x} ${y}) rotate(${a})`},g); t.textContent=a+'°'; });
+}
+// 끌어서 돌리기 : 중심 둘레로 움직인 만큼. 왼쪽(시계 반대)이 +
+function spinner(svg,get,set,end){
+  let last=null; const at=e=>{ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse()); return Math.atan2(p.y-200,p.x-300)*180/Math.PI; };
+  svg.onpointerdown=e=>{ audio(); last=at(e); svg.setPointerCapture(e.pointerId); };
+  svg.onpointermove=e=>{ if(last===null) return; const n=at(e); let d=last-n; if(d>180)d-=360; if(d<-180)d+=360; last=n; set(get()+d); };
+  svg.onpointerup=svg.onpointercancel=()=>{ if(last===null) return; last=null; end(); };
+}
+const word=t=>t>.85?'밝음':t<.06?'깜깜':'중간';
+
+/* ---------- 1 필름 돌리기 ---------- */
+let ang=0, seen=new Set(), anim=0; const STOPS=[0,45,90,135,180];
+drawB($('#B0'));
+STOPS.forEach(a=>{ const b=document.createElement('button'); b.textContent=a+'°'; b.dataset.a=a; b.onclick=()=>{ audio(); glide(a); }; $('#ang').appendChild(b); });
+function setA(v){ ang=Math.max(0,Math.min(180,v)); const t=Math.cos(rad(ang))**2;
+  $('#B0').setAttribute('transform',`translate(300 200) rotate(${-ang})`); $('#dark0').setAttribute('opacity',(1-t)*.97);
+  $('#a0').textContent=Math.round(ang); $('#b0').textContent=word(t); }
+function stopA(){
+  const n=STOPS.find(a=>Math.abs(a-ang)<=6); if(n===undefined){ $('#m0').textContent='숫자가 맨 위에 똑바로 오게 조금 더 돌려 볼까요?'; return; }
+  setA(n); if(!seen.has(n)){ seen.add(n); ding(); $(`#ang button[data-a="${n}"]`).classList.add('got'); }
+  const say={0:'0°예요. 두 필름의 방향이 같아서 불빛이 밝아요.',45:'45°예요. 0°보다 어둡지만 불빛이 보여요.',90:'90°예요. 두 필름의 방향이 엇갈려 깜깜해졌어요!',135:'135°예요. 불빛이 다시 보이기 시작했어요.',180:'180°예요. 반 바퀴를 돌리니 다시 밝아졌어요.'}[n];
+  const left=5-seen.size; $('#m0').textContent=say+(left?` 살펴볼 각도가 ${left}개 남았어요.`:' 가장 어두운 각도는 90°였어요.');
+  if(!left) done(0,$('#a0'));
+}
+function glide(to){ cancelAnimationFrame(anim); const from=ang,t0=performance.now(),D=Math.max(200,Math.abs(to-from)*8);
+  const f=t=>{ const k=Math.min(1,(t-t0)/D); setA(from+(to-from)*k); if(k<1) anim=requestAnimationFrame(f); else stopA(); }; anim=requestAnimationFrame(f); }
+spinner($('#s0'),()=>ang,v=>{ cancelAnimationFrame(anim); setA(v); },stopA);
+setA(0); $('#m0').textContent='판 B를 손가락으로 잡고 왼쪽으로 천천히 돌려 보세요. 다섯 각도의 밝기를 모두 살펴봐요.';
+
+/* ---------- 2 한 장으로 보기 ---------- */
+let src=-1, one=0, moved=0, res=[null,null];
+drawB($('#B1'));
+function scene(){ const g=$('#scene'); g.innerHTML='';
+  if(src===1){ el('rect',{x:70,y:34,width:460,height:300,rx:14,fill:'#1d232d'},g); el('rect',{x:84,y:48,width:432,height:272,fill:'#fdfdff'},g); el('path',{d:'M250 334h100l24 40H226z',fill:'#39414e'},g); }
+  else { el('rect',{x:20,y:20,width:560,height:360,rx:14,fill:'#eef1f5'},g); el('rect',{x:120,y:86,width:360,height:228,rx:20,fill:'#fff7cf',stroke:'#e3d48a','stroke-width':6},g); el('rect',{x:138,y:104,width:324,height:192,rx:12,fill:'#fffdf0'},g); } }
+function setOne(v){ moved+=Math.abs(v-one); one=v; const a=((v%360)+360)%360, t=src===1?Math.cos(rad(a))**2:1;
+  $('#B1').setAttribute('transform',`translate(300 200) rotate(${-v})`); $('#dark1').setAttribute('opacity',src===1?.3+(1-t)*.67:.3);
+  $('#a1').textContent=Math.round(Math.min(360,moved)); $('#b1').textContent=src===1?word(t):'그대로';
+  if(src>=0&&moved>=355&&res[src]===null){ res[src]=1; const r=$('#r'+src); r.classList.add('got'); r.querySelector('b').textContent=src?'까매질 때가 있음':'밝기가 그대로'; ding();
+    if(res[0]&&res[1]){ $('#m1').textContent='천장 불빛은 그대로인데, TV 흰 화면은 두 번 까매졌어요. TV 빛은 이미 한 방향으로만 흔들리는 편광이에요.'; done(1,$('#r1')); }
+    else $('#m1').textContent=src?'TV 흰 화면은 까매질 때가 있어요. 이번에는 천장 불빛을 골라 돌려 볼까요?':'천장 불빛은 한 바퀴를 돌려도 그대로예요. 이번에는 TV 흰 화면을 골라 볼까요?'; } }
+$$('#src button').forEach(b=>b.onclick=()=>{ audio(); src=+b.dataset.s; $$('#src button').forEach(x=>x.classList.toggle('on',x===b)); scene(); moved=0; one=0; setOne(0);
+  $('#m1').textContent=(src?'TV 흰 화면':'천장 불빛')+' 앞에서 필름 한 장만 들었어요. 한 바퀴를 끝까지 돌려 보세요.'; });
+spinner($('#s1'),()=>one,v=>{ if(src<0){ $('#m1').textContent='먼저 천장 불빛과 TV 흰 화면 중 하나를 골라 주세요.'; return; } setOne(v); },()=>{});
+scene(); setOne(0); moved=0; $('#a1').textContent=0; $('#b1').textContent='?';
+$('#m1').textContent='필름이 한 장뿐이면 어떻게 보일까요? 먼저 무엇을 볼지 골라 주세요.';
+
+/* ---------- 3 테이프 색 : 겹 수 n이면 빛이 틀어지는 정도도 n배 ---------- */
+let strips=0, cross=true, seenTurn=false;
+const G=325, WL=[610,550,465];                       // 한 겹이 틀어 주는 정도(nm), 빨강 · 초록 · 파랑 빛의 파장
+function color(n,x){ const c=WL.map(w=>{ const k=Math.sin(Math.PI*G*n/w)**2; return Math.round(255*Math.pow(x?k:1-k,1/2.2)*.96+6); }); return `rgb(${c})`; }
+function drawTape(){
+  const g=$('#tape'); g.innerHTML=''; const W=50, X=75;
+  el('rect',{x:X-14,y:36,width:9*W+28,height:200,rx:10,fill:'#39414e'},g);
+  for(let z=0;z<9;z++){ let n=0; for(let k=0;k<strips;k++) if(z>=k&&z<k+4) n++;
+    el('rect',{x:X+z*W,y:50,width:W+.6,height:172,fill:color(n,cross),'data-n':n},g);
+    if(n){ const t=el('text',{x:X+z*W+W/2,y:264,'font-size':23,'text-anchor':'middle',fill:'#14305a'},g); t.textContent=n+'겹'; } }
+  for(let k=0;k<strips;k++) el('path',{d:`M${X+k*W+3} ${276+k*7}h${4*W-6}`,stroke:'#6f8fe0','stroke-width':4,'stroke-linecap':'round'},g);
+  $('#cnt').textContent=strips; $('#mode').textContent=cross?'바탕이 까만 때':'판 B를 90도 더 돌린 때'; $('#add').disabled=strips>=6; }
+$('#add').onclick=()=>{ audio(); if(strips>=6) return; strips++; drawTape(); tone(420+strips*60,.12,.12,'triangle');
+  $('#m2').textContent=strips===1?'한 겹 자리가 나타났어요. 한 칸 옮겨 한 줄 더 붙여 볼까요?':strips<6?`${strips}줄째예요. 겹친 수마다 색을 견주어 보세요. 모두 6줄을 붙여요.`:'6줄을 모두 붙였어요! 이제 판 B를 90도 돌려 볼까요?'; };
+$('#turn').onclick=()=>{ audio(); cross=!cross; drawTape(); ding();
+  if(!strips){ $('#m2').textContent=cross?'바탕이 다시 까매졌어요. 테이프를 붙여 볼까요?':'테이프가 없으니 바탕만 밝아졌어요. 테이프를 붙여 볼까요?'; return; }
+  $('#m2').textContent=cross?'바탕이 다시 까매지고, 처음 색으로 돌아왔어요.':'지나던 색은 막히고 막히던 색이 지나가, 다른 색으로 바뀌었어요!';
+  if(strips>=6&&!cross) done(2,$('#cnt')); };
+$('#clear').onclick=()=>{ audio(); strips=0; cross=true; drawTape(); $('#m2').textContent='테이프를 모두 떼었어요. 첫 줄부터 다시 붙여 보세요.'; };
+drawTape(); $('#m2').textContent='편광필름 두 장을 엇갈려 바탕이 까매요. 이 사이에 투명 테이프를 붙이면 어떻게 보일까요?';
+
+/* ---------- 4 OX 퀴즈 ---------- */
+const QS=[
+ ['한 방향으로만 흔들리는 빛을 편광이라고 한다.','O','천장 불빛에는 여러 방향으로 흔들리는 빛이 섞여 있고, 편광은 한 방향으로만 흔들려요.'],
+ ['편광필름 두 장은 겹치기만 하면 늘 깜깜하다.','X','방향이 같으면 밝아요. 한 장을 90도 돌려 엇갈려야 깜깜해져요.'],
+ ['깜깜한 90°를 지나 180°까지 돌리면 다시 밝아진다.','O','180°에서는 두 필름의 방향이 다시 같아져서 밝아요.'],
+ ['투명 테이프에 물감이 들어 있어서 색이 보인다.','X','테이프는 투명해요. 빛의 색마다 틀어지는 정도가 달라서, 판 B를 지나온 색만 보여요.'],
+ ['편광 선글라스를 쓰면 해를 똑바로 봐도 안전하다.','X','편광필름은 빛을 조금 줄일 뿐이에요. 해를 보면 눈을 다쳐요.']
+];
+let qi=0, score=0;
+const ob=()=>$$('#ox button');
+function showQ(){
+  $('#ox').style.display=''; $('#qn').textContent=qi+1; $('#sc').textContent=score;
+  $('#q').textContent=QS[qi][0];
+  $('#qfb').textContent=''; $('#qfb').className='fb'; $('#next').style.display='none';
+  ob().forEach(b=>{ b.disabled=false; b.className=''; });
+}
+ob().forEach(b=>b.onclick=()=>{
+  const [,ans,why]=QS[qi], ok=b.dataset.a===ans; ob().forEach(x=>x.disabled=true);
+  ob().find(x=>x.dataset.a===ans).classList.add('right'); if(!ok) b.classList.add('wrong');
+  if(ok){ score++; cheer(); sparkle(b); } else boo();
+  $('#sc').textContent=score; $('#qfb').className='fb '+(ok?'good':'bad');
+  $('#qfb').textContent=(ok?'딩동댕! ':`아쉬워요. 정답은 ${ans}예요. `)+why;
+  $('#next').textContent=qi<QS.length-1?'다음 문제':'결과 보기'; $('#next').style.display='';
+});
+$('#next').onclick=()=>{
+  if(qi===QS.length){ qi=0; score=0; $('#c3').classList.remove('on'); showQ(); return; }
+  if(++qi<QS.length){ showQ(); return; }
+  $('#q').textContent=`${QS.length}문제 중 ${score}문제를 맞혔어요!`; $('#ox').style.display='none'; $('#qfb').className='fb good';
+  $('#qfb').textContent=score===QS.length?'완벽해요! 편광필름이 빛을 막는 까닭을 모두 알았어요.':score>=3?'잘했어요! 틀린 문제는 앞의 활동으로 다시 확인해 보세요.':'괜찮아요. 앞의 활동을 다시 해 보고 또 도전해요!';
+  $('#next').textContent='다시 하기'; $('#next').style.display='';
+  if(score>=4) done(3,$('#q')); else $('#c3').classList.add('on');
+};
+showQ();
+
+showTab();
+</script>
+</body>
+</html>
